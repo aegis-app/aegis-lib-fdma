@@ -5,10 +5,10 @@
 // 報告 PDF) を1災害1イベントとして表す。封筒 (A2sEventBase)
 // は aegis-lib-core が正で、本ファイルは被害報固有の形だけを
 // 持つ
-// ⚠️ kind "fdma-report" と経路 "fdma" は aegis-lib-core の
-// EventKind / SourceId に未収録 (v0.1.1 時点)。ハブ組み込みの
-// 段で core へ追加する前提で、本パッケージでは kind を絞った
-// 独自の封筒型を定義する (DESIGN.md 参照)
+// ⚠️ kind "fdma-report" と経路 "fdma" は aegis-lib-core
+// v0.2.0 で EventKind / SourceId へ収録済み (v0.1.0 時点では
+// 未収録だったため独自の封筒型にしていたが、v0.1.1 で通常の
+// A2sEventBase 継承へ解消した。DESIGN.md §6 参照)
 import type { A2sEventBase } from "aegis-lib-core";
 
 // 🚒 被害数値13項目 (人的・住家被害表の列)。空欄 = 未報告の
@@ -89,7 +89,7 @@ export interface FdmaHqEntry {
 
 // 🚒 消防庁被害報 (1災害 = 1イベント。新しい報が出るたびに
 // 同じキーの内容が最新報へ置き換わる)
-export interface FdmaEvent extends Omit<A2sEventBase, "kind"> {
+export interface FdmaEvent extends A2sEventBase {
   kind: "fdma-report";
   // 🆔 災害の同一視キー素材。PDF ファイル名の stem (末尾の
   // 報数を取り除いたもの)。ファイル名がハッシュ形式の災害
