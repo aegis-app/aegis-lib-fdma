@@ -23,7 +23,7 @@ PDF のバイト列取得だけは core に無いため本パッケージ内に
 
 Python 版: 兄弟リポジトリ `aegis-lib-fdma-py` (同じ
 フィクスチャを契約として、出力の一致を契約テストで固定
-している。二言語方針は `../SPLIT-PLAN.md` 参照)
+している。二言語方針は `https://github.com/aegis-app/aegis-lib-core/blob/main/SPLIT-PLAN.md` 参照)
 
 設計とイベントモデル: `DESIGN.md`
 
