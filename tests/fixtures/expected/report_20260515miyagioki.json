@@ -1,0 +1,34 @@
+{
+  "title": "宮城県沖を震源とする地震による被害及び消防機関等の対応状況（第4報）",
+  "titleCore": "宮城県沖を震源とする地震による被害及び消防機関等の対応状況",
+  "reportNo": 4,
+  "publishedAt": "2026-05-25T17:00:00+09:00",
+  "issuer": "消防庁応急対策室",
+  "areas": [],
+  "damage": {
+    "prefectures": [],
+    "total": {
+      "name": "合計",
+      "deaths": null,
+      "deathsRelated": null,
+      "missing": null,
+      "injuredSerious": null,
+      "injuredMinor": null,
+      "injuredTotal": null,
+      "humanTotal": null,
+      "housesDestroyed": null,
+      "housesHalfDestroyed": null,
+      "housesFloodAbove": null,
+      "housesFloodBelow": null,
+      "housesPartial": null,
+      "housesTotal": null
+    }
+  },
+  "evacuation": {
+    "note": null,
+    "prefectures": [],
+    "total": null
+  },
+  "hq": [],
+  "time": "2026-05-25T17:00:00+09:00"
+}

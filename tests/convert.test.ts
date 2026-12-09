@@ -174,6 +174,27 @@ test("被害報: 熊本地震 (第67報) のカンマ区切りと Tc 様式", ()
   assert.equal(report.value.hq[0].established?.atIso, "2026-07-28T16:27:00+09:00");
 });
 
+test("被害報: 「被害報告なし」の標準様式は未報告として取り込める", () => {
+  // 2026-12-09 の監査で、索引掲載中の7件がこの形で恒常的に
+  // 解釈失敗していたことへの回帰固定。出典が「被害報告なし」
+  // と明示する報は、都道府県行なし・合計行は全項目 null
+  // (未報告) として取り込む。0 にはしない
+  const report = parseFdmaReport(fixture("20261029chibahokutoubujishin3.pdf"));
+  assert.ok(report.ok);
+  assert.deepEqual(report.value, expected("report_20261029chibahokutoubujishin.json"));
+  assert.equal(report.value.damage.prefectures.length, 0);
+  assert.equal(report.value.damage.total.deaths, null);
+  assert.equal(report.value.damage.total.housesTotal, null);
+});
+
+test("被害報: 「被害報告なし」が複数節にあっても取り込める", () => {
+  // 人的・住家被害と重要施設の被害の両節に「被害報告なし」が
+  // ある形 (宮城県沖 第4報)。ファイル名はハッシュ形式
+  const report = parseFdmaReport(fixture("717bb3f5aac7fe8ff14f7e57b90f106165208bbf.pdf"));
+  assert.ok(report.ok);
+  assert.deepEqual(report.value, expected("report_20260515miyagioki.json"));
+});
+
 test("被害報: 自由様式のとりまとめは解釈失敗になる", () => {
   const report = parseFdmaReport(fixture("torimatome.pdf"));
   assert.equal(report.ok, false);

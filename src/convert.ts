@@ -13,6 +13,11 @@
 // 返し、呼び出し側はその災害の更新を見送る (誤った数値を
 // 流さない)。特殊災害室の自由様式文書 (とりまとめ等) は
 // 様式が異なるため意図的に解釈失敗となる
+// 📌 例外: 被害表の代わりに「被害報告なし」と明示する標準
+// 様式の報は、被害なしの報告として取り込む (都道府県行
+// なし・合計行は全項目 null)。出典の明示を数値の推測なく
+// 表すための扱いで、判定条件は parseReportOrThrow 内の
+// noDamageReported を参照 (2026-12-09 追加)
 // 📌 Python 版 (aegis-lib-fdma-py) は本ファイルの移植で、
 // 同一フィクスチャに対する出力の一致を契約テストで固定する
 import { createHash } from "node:crypto";
@@ -522,8 +527,36 @@ else evacRows.push(row);
 }
 }
 
+// 「被害報告なし」の明示があるか (単位行が無い場合の判定用)。
+// 📌 被害の状況の節があり、人的・住家被害の見出しがあって、
+// 「被害報告なし」が独立行として明示されている場合に限る。
+// 出典自身が「報告なし」と明示した文書を、数値を推測する
+// ことなく未報告 (全項目 null) として取り込むための判定で、
+// 林野火災様式 (人的被害「なし」) や自由様式 (とりまとめ等)
+// は見出し構成と文面の両面で該当しない (2026-12-09 実測:
+// 索引30件中7件がこの形、残る失敗4件は非標準様式)
+const allCompact = lines.map((ln) => ln.compact);
+const hasDamageSection =
+allCompact.some((c) => c.includes("被害の状況")) ||
+allCompact.some((c) => c.includes("人的・住家被害")) ||
+(allCompact.some((c) => c.includes("人的被害")) && allCompact.some((c) => c.includes("住家被害")));
+const noDamageReported =
+hasDamageSection && lines.some((ln) => ln.compact.trim() === "被害報告なし");
+
 if (centers === null) {
+if (!noDamageReported) {
 throw new ParseFail("標準様式の人的・住家被害表 (単位行) が見つかりません");
+}
+// 被害報告なし: 都道府県行は無く、合計行は全項目 null
+// (未報告) とする。出典が明示した 0 ではないため 0 には
+// しない (型の作法どおり null = 未報告)
+const emptyFigures: FdmaDamageFigures = {
+deaths: null, deathsRelated: null, missing: null,
+injuredSerious: null, injuredMinor: null, injuredTotal: null, humanTotal: null,
+housesDestroyed: null, housesHalfDestroyed: null, housesFloodAbove: null,
+housesFloodBelow: null, housesPartial: null, housesTotal: null,
+};
+damageTotal = { name: "合計", ...emptyFigures };
 }
 if (damageTotal === null) {
 throw new ParseFail("被害表の合計行が見つかりません");

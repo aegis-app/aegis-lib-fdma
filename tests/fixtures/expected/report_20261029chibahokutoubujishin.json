@@ -1,0 +1,49 @@
+{
+  "title": "千葉県北東部を震源とする地震による被害及び消防機関等の対応状況（第3報）",
+  "titleCore": "千葉県北東部を震源とする地震による被害及び消防機関等の対応状況",
+  "reportNo": 3,
+  "publishedAt": "2026-11-05T14:00:00+09:00",
+  "issuer": "消防庁応急対策室",
+  "areas": [
+    "千葉県"
+  ],
+  "damage": {
+    "prefectures": [],
+    "total": {
+      "name": "合計",
+      "deaths": null,
+      "deathsRelated": null,
+      "missing": null,
+      "injuredSerious": null,
+      "injuredMinor": null,
+      "injuredTotal": null,
+      "humanTotal": null,
+      "housesDestroyed": null,
+      "housesHalfDestroyed": null,
+      "housesFloodAbove": null,
+      "housesFloodBelow": null,
+      "housesPartial": null,
+      "housesTotal": null
+    }
+  },
+  "evacuation": {
+    "note": null,
+    "prefectures": [],
+    "total": null
+  },
+  "hq": [
+    {
+      "prefecture": "千葉県",
+      "body": "災害即応体制",
+      "established": {
+        "text": "10月29日0時7分",
+        "atIso": "2026-10-29T00:07:00+09:00"
+      },
+      "abolished": {
+        "text": "10月29日2時35分",
+        "atIso": "2026-10-29T02:35:00+09:00"
+      }
+    }
+  ],
+  "time": "2026-11-05T14:00:00+09:00"
+}
